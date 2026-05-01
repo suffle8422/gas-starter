@@ -1,0 +1,50 @@
+[tools]
+node = "22.12.0"
+pnpm = "10.33.2"
+
+[hooks]
+postinstall = "pnpm install"
+
+[env]
+_.path = ["./node_modules/.bin"]
+
+[tasks.clean]
+run = "rimraf build dist"
+description = "ビルド成果物を削除"
+
+[tasks.license]
+run = "license-check-and-add add -f license-config.json"
+description = "ライセンスヘッダを追加"
+
+[tasks.bundle]
+depends = ["clean"]
+run = "rollup --no-treeshake -c rollup.config.mjs"
+description = "TypeScript をバンドル"
+
+[tasks.lint]
+depends = ["license"]
+run = "eslint --fix --no-error-on-unmatched-pattern src/ test/"
+description = "ESLint を実行"
+
+[tasks.test]
+run = "jest test/ --passWithNoTests --detectOpenHandles"
+description = "Jest でユニットテストを実行"
+
+[tasks.build]
+depends = ["lint", "test", "bundle"]
+run = "ncp appsscript.json dist/appsscript.json"
+description = "TypeScript をコンパイルして Apps Script 用にバンドル"
+
+[tasks.deploy]
+depends = ["build"]
+run = "ncp .clasp-dev.json .clasp.json && clasp push -f"
+description = "dev 環境にデプロイ"
+
+[tasks."deploy:prod"]
+depends = ["build"]
+run = "ncp .clasp-prod.json .clasp.json && clasp push"
+description = "prod 環境にデプロイ"
+
+[tasks.logs]
+run = "clasp logs --watch"
+description = "Apps Script のログを tail"
