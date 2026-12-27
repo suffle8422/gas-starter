@@ -1,16 +1,16 @@
 # gas-starter
 
-ASIDE + mise + pnpm + ESLint v9 flat config で構成された Google Apps Script 開発環境テンプレート。
+ASIDE + mise + pnpm + ESLint v10 flat config で構成された Google Apps Script 開発環境テンプレート。
 
 ## 技術スタック
 
 | 役割 | 採用技術 |
 |------|---------|
-| ランタイム管理 | [mise](https://mise.jdx.dev/) (Node.js 22 / pnpm 10) |
+| ランタイム管理 | [mise](https://mise.jdx.dev/) (Node.js 26 / pnpm 12) |
 | ビルド | rollup + rollup-plugin-typescript2 |
 | デプロイ | [@google/clasp](https://github.com/google/clasp) |
 | テスト | Jest + ts-jest |
-| Lint / Format | ESLint v9 (flat config) + GTS + Prettier |
+| Lint / Format | ESLint v10 (flat config) + GTS + Prettier |
 
 ## 必要なツール
 

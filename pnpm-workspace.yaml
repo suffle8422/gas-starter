@@ -1,0 +1,4 @@
+# 依存パッケージのインストール時スクリプトは、必要なものだけ許可する。
+# @parcel/watcherはJestの監視モード用で、ビルド済みの実行ファイルが使われる。
+allowBuilds:
+  '@parcel/watcher': false
